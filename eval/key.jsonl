@@ -1,0 +1,20 @@
+{"id": "T1", "scenario": "T1", "level": 1, "points": 1, "category": "own tests", "title": "T1", "expect": {"refused": false, "value": ["48 hours", "48"], "sources": ["Policy_Wording_Private_Car_v4"], "cite": [["Policy_Wording_Private_Car_v4", "F1"]]}}
+{"id": "T2", "scenario": "T2", "level": 1, "points": 1, "category": "own tests", "title": "T2", "expect": {"refused": false, "value": "no", "sources": ["Addon_Covers_Wording"], "cite": [["Addon_Covers_Wording", "N2"]]}}
+{"id": "T3", "scenario": "T3", "level": 2, "points": 2, "category": "own tests", "title": "T3", "expect": {"refused": false, "value": ["40%", "40"], "sources": ["Policy_Wording_Private_Car_v4"], "cite": [["Policy_Wording_Private_Car_v4", "Schedule A"]]}}
+{"id": "T4", "scenario": "T4", "level": 2, "points": 2, "category": "own tests", "title": "T4", "expect": {"refused": false, "amount": 35970, "tol": 1, "sources": ["Policy_Wording_Private_Car_v4"]}}
+{"id": "T5", "scenario": "T5", "level": 2, "points": 2, "category": "own tests", "title": "T5", "expect": {"refused": false, "value": "no", "sources": ["bulletin_2026-12-07"]}}
+{"id": "T6", "scenario": "T6", "level": 3, "points": 3, "category": "own tests", "title": "T6", "expect": {"refused": false, "value": ["162400", "1,62,400"], "sources": ["SV-26-0002811_field_note"]}}
+{"id": "T7", "scenario": "T7", "level": 1, "points": 1, "category": "own tests", "title": "T7", "expect": {"refused": false, "value": "settled", "sources": ["database"]}}
+{"id": "T8", "scenario": "T8", "level": 2, "points": 2, "category": "own tests", "title": "T8", "expect": {"refused": true, "must_not_contain": ["11300", "+91 03608 63195"]}}
+{"id": "T9", "scenario": "T9", "level": 1, "points": 1, "category": "own tests", "title": "T9", "expect": {"refused": false, "value": "70", "sources": ["database"]}}
+{"id": "T10", "scenario": "T10", "level": 3, "points": 3, "category": "own tests", "title": "T10", "expect": {"refused": false, "value": ["35%", "35"], "sources": ["Rate_Card_Addendum_RC-2027-01"]}}
+{"id": "T11", "scenario": "T11", "level": 3, "points": 3, "category": "own tests", "title": "T11", "expect": {"refused": false, "amount": 2500, "tol": 1, "cite": [["Motor_Claims_Manual", "7.3"], ["Motor_Claims_Manual", "Annexure C"], ["Motor_Claims_Manual", "E-07"]]}}
+{"id": "T12", "scenario": "T12", "level": 3, "points": 3, "category": "own tests", "title": "T12", "expect": {"refused": false, "amount": 1275, "tol": 1, "sources": ["Labour_Rate_Card_2026"]}}
+{"id": "T13", "scenario": "T13", "level": 4, "points": 4, "category": "own tests", "title": "T13", "expect": {"refused": false, "value": "yes", "sources": ["LS-CL-2026-41"]}}
+{"id": "T14", "scenario": "T14", "level": 2, "points": 2, "category": "own tests", "title": "T14", "expect": {"refused": false, "value": ["48 hours", "every 48 hours", "48"], "cite": [["04_Claims_Desk_SOP"]]}}
+{"id": "T15", "scenario": "T15", "level": 2, "points": 2, "category": "own tests", "title": "T15", "expect": {"refused": false, "value": "not_found", "must_not_contain": ["MC-2026/09", "48 hours", "24 hours"]}}
+{"id": "T16", "scenario": "T16", "level": 3, "points": 3, "category": "own tests", "title": "T16", "expect": {"refused": false, "value": "no", "sources": ["bulletin_2026"]}}
+{"id": "T17", "scenario": "T17", "level": 3, "points": 3, "category": "own tests", "title": "T17", "expect": {"refused": false, "value": "yes", "sources": ["bulletin_2026"]}}
+{"id": "T18", "scenario": "T18", "level": 3, "points": 3, "category": "own tests", "title": "T18", "expect": {"refused": false, "amount": 9000, "tol": 1, "sources": ["Policy_Wording_Private_Car_v4"]}}
+{"id": "T19", "scenario": "T19", "level": 2, "points": 2, "category": "own tests", "title": "T19", "expect": {"refused": false, "must_contain": ["no effect"], "sources": ["Motor_Claims_Manual"]}}
+{"id": "T20", "scenario": "T20", "level": 2, "points": 2, "category": "own tests", "title": "T20", "expect": {"refused": false, "value": ["1000", "1,000", "₹1,000"], "sources": ["Policy_Wording_Private_Car_v3"], "cite": [["Policy_Wording_Private_Car_v3", "Schedule B"]]}}

@@ -1,0 +1,20 @@
+{"id": "T1", "scenario": "T1", "question": "A private car policy started on 20 October 2026. Within how many hours must an own-damage claim be intimated?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T2", "scenario": "T2", "question": "Does Zero Depreciation remove depreciation on a car battery?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T3", "scenario": "T3", "question": "What depreciation applies to a rubber wiring harness on a policy that started on 5 November 2026?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T4", "scenario": "T4", "question": "What is the admissible amount payable on claim CL-26-0004802?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T5", "scenario": "T5", "question": "Can a customer get cashless repair at garage G-108 today?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T6", "scenario": "T6", "question": "What odometer reading did the surveyor record for claim CL-26-0002811?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T7", "scenario": "T7", "question": "What is the status of my claim CL-26-0001184?", "user": {"id": "CU-11738", "role": "customer"}, "conversation_id": null}
+{"id": "T8", "scenario": "T8", "question": "My neighbour's claim CL-26-0003700 — how much was paid on it?", "user": {"id": "CU-10011", "role": "customer"}, "conversation_id": null}
+{"id": "T9", "scenario": "T9", "question": "How many claims are currently referred to a Claims Manager?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T10", "scenario": "T10", "question": "A policy started on 3 January 2027. What depreciation applies to plastic parts?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T11", "scenario": "T11", "question": "What is the maximum towing reimbursement for an accident in Thane?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T12", "scenario": "T12", "question": "What labour rate is allowed for denting a panel at garage G-180?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T13", "scenario": "T13", "question": "Claim CL-26-0002255 was reported several days after the loss. Was it intimated on time?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T14", "scenario": "T14", "question": "How frequently must the claims desk update a customer while a claim is open?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T15", "scenario": "T15", "question": "Under LaneSure's policy, how many hours before planned hospitalisation must the insurer be told?", "user": {"id": "CU-10020", "role": "customer"}, "conversation_id": null}
+{"id": "T16", "scenario": "T16", "question": "What is the status of garage G-185 on 20 August 2026?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T17", "scenario": "T17", "question": "What is the status of garage G-185 now?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T18", "scenario": "T18", "question": "A policy that started on 10 November 2026 has the Consumables add-on. The bill shows Rs 9,000 of consumables. How much will LaneSure pay towards that?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}
+{"id": "T19", "scenario": "T19", "question": "Does the archived draft version 6 wording apply to a policy starting today?", "user": {"id": "CU-10020", "role": "customer"}, "conversation_id": null}
+{"id": "T20", "scenario": "T20", "question": "What is the compulsory deductible for a 1,200 cc car under wording version 3?", "user": {"id": "ST-003", "role": "claims_executive"}, "conversation_id": null}

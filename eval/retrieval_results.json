@@ -1,0 +1,268 @@
+{
+  "summary": {
+    "baseline": {
+      "n": 25,
+      "recall@5": 0.64,
+      "top-1": 0.24,
+      "mrr": 0.39561865472141666
+    },
+    "production": {
+      "n": 25,
+      "recall@5": 0.96,
+      "top-1": 0.52,
+      "mrr": 0.6826666666666666
+    }
+  },
+  "by_kind": {
+    "audio": {
+      "baseline": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 1.0,
+        "mrr": 1.0
+      },
+      "production": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "image": {
+      "baseline": {
+        "n": 3,
+        "recall@5": 1.0,
+        "top-1": 0.3333333333333333,
+        "mrr": 0.6666666666666666
+      },
+      "production": {
+        "n": 3,
+        "recall@5": 1.0,
+        "top-1": 0.6666666666666666,
+        "mrr": 0.8333333333333334
+      }
+    },
+    "markdown": {
+      "baseline": {
+        "n": 2,
+        "recall@5": 1.0,
+        "top-1": 0.5,
+        "mrr": 0.6666666666666666
+      },
+      "production": {
+        "n": 2,
+        "recall@5": 1.0,
+        "top-1": 0.5,
+        "mrr": 0.75
+      }
+    },
+    "scan": {
+      "baseline": {
+        "n": 3,
+        "recall@5": 1.0,
+        "top-1": 0.3333333333333333,
+        "mrr": 0.5111111111111111
+      },
+      "production": {
+        "n": 3,
+        "recall@5": 1.0,
+        "top-1": 0.6666666666666666,
+        "mrr": 0.8333333333333334
+      }
+    },
+    "spreadsheet": {
+      "baseline": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 0.0,
+        "mrr": 0.3333333333333333
+      },
+      "production": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 0.0,
+        "mrr": 0.25
+      }
+    },
+    "text_pdf": {
+      "baseline": {
+        "n": 14,
+        "recall@5": 0.35714285714285715,
+        "top-1": 0.07142857142857142,
+        "mrr": 0.19217616914538696
+      },
+      "production": {
+        "n": 14,
+        "recall@5": 0.9285714285714286,
+        "top-1": 0.42857142857142855,
+        "mrr": 0.594047619047619
+      }
+    },
+    "word": {
+      "baseline": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 1.0,
+        "mrr": 1.0
+      },
+      "production": {
+        "n": 1,
+        "recall@5": 1.0,
+        "top-1": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "R01",
+      "source_kind": "text_pdf",
+      "baseline_rank": 4,
+      "production_rank": 2
+    },
+    {
+      "id": "R02",
+      "source_kind": "text_pdf",
+      "baseline_rank": 5,
+      "production_rank": 5
+    },
+    {
+      "id": "R03",
+      "source_kind": "text_pdf",
+      "baseline_rank": 17,
+      "production_rank": 5
+    },
+    {
+      "id": "R04",
+      "source_kind": "text_pdf",
+      "baseline_rank": 87,
+      "production_rank": 1
+    },
+    {
+      "id": "R05",
+      "source_kind": "text_pdf",
+      "baseline_rank": 6,
+      "production_rank": 3
+    },
+    {
+      "id": "R06",
+      "source_kind": "text_pdf",
+      "baseline_rank": 4,
+      "production_rank": 1
+    },
+    {
+      "id": "R07",
+      "source_kind": "scan",
+      "baseline_rank": 3,
+      "production_rank": 1
+    },
+    {
+      "id": "R08",
+      "source_kind": "scan",
+      "baseline_rank": 5,
+      "production_rank": 2
+    },
+    {
+      "id": "R09",
+      "source_kind": "image",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R10",
+      "source_kind": "text_pdf",
+      "baseline_rank": 21,
+      "production_rank": 3
+    },
+    {
+      "id": "R11",
+      "source_kind": "image",
+      "baseline_rank": 2,
+      "production_rank": 1
+    },
+    {
+      "id": "R12",
+      "source_kind": "text_pdf",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R13",
+      "source_kind": "scan",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R14",
+      "source_kind": "image",
+      "baseline_rank": 2,
+      "production_rank": 2
+    },
+    {
+      "id": "R15",
+      "source_kind": "text_pdf",
+      "baseline_rank": 490,
+      "production_rank": 3
+    },
+    {
+      "id": "R16",
+      "source_kind": "word",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R17",
+      "source_kind": "spreadsheet",
+      "baseline_rank": 3,
+      "production_rank": 4
+    },
+    {
+      "id": "R18",
+      "source_kind": "audio",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R19",
+      "source_kind": "text_pdf",
+      "baseline_rank": 380,
+      "production_rank": 6
+    },
+    {
+      "id": "R20",
+      "source_kind": "text_pdf",
+      "baseline_rank": 10,
+      "production_rank": 1
+    },
+    {
+      "id": "R21",
+      "source_kind": "text_pdf",
+      "baseline_rank": 3,
+      "production_rank": 1
+    },
+    {
+      "id": "R22",
+      "source_kind": "text_pdf",
+      "baseline_rank": 7,
+      "production_rank": 1
+    },
+    {
+      "id": "R23",
+      "source_kind": "markdown",
+      "baseline_rank": 3,
+      "production_rank": 2
+    },
+    {
+      "id": "R24",
+      "source_kind": "markdown",
+      "baseline_rank": 1,
+      "production_rank": 1
+    },
+    {
+      "id": "R25",
+      "source_kind": "text_pdf",
+      "baseline_rank": 8,
+      "production_rank": 4
+    }
+  ]
+}
