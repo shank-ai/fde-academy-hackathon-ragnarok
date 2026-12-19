@@ -6,7 +6,7 @@ A grounded claims assistant for LaneSure General Insurance (fictional motor insu
 
 | | |
 |---|---|
-| Live assistant | Run locally with `python app/app.py` → http://127.0.0.1:8000/ (voice/text UI), `/ask` API and `/docs` |
+| Live assistant | https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/ (UI), `/ask` API and `/docs` — [live docs](https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/docs) |
 | Video walkthrough | [to be recorded before submission — see `hackathon/VIDEO.md`] |
 | Team | Solo builder |
 
@@ -68,7 +68,7 @@ Deploy on Cloud Run (Dockerfile included; pass keys as host env vars/secrets if 
 gcloud run deploy fde-academy-hackathon-ragnarok --source . --region asia-south1 --allow-unauthenticated
 ```
 
-> Deployment not yet performed from this environment (no cloud login/valid LLM key available). The deterministic app runs locally with no key.
+> Deployed on Cloud Run at `https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app` (project `project-19ec4a84-c111-4ec0-a6a`, region `asia-south1`). Live `runner.py` + `score.py` against the URL scored **110 of 110 checked points** (53/53 answered in ~12 s). No API key is needed for the deterministic core.
 
 ## Results
 
