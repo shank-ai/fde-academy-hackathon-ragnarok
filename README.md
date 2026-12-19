@@ -7,14 +7,14 @@ A grounded claims assistant for LaneSure General Insurance (fictional motor insu
 | | |
 |---|---|
 | Live assistant | https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/ (UI), `/ask` API and `/docs` — [live docs](https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/docs) |
-| Video walkthrough | [to be recorded before submission — see `hackathon/VIDEO.md`] |
+| Video walkthrough | [upload 8–10 min recording using [`PANEL_CHEATSHEET.md`](PANEL_CHEATSHEET.md) outline and paste shared link here] |
 | Team | Solo builder |
 
 ## What it does
 
 - **Answers with clause-level citations** from the governing policy wording, add-on wording, manual, SOP, circulars, bulletins, spreadsheets, scans, handwriting, chat screenshot and recorded call — e.g. reporting deadline, depreciation rates, towing limits, garage cashless status, call-date grievance deadlines, tracked-change vs issued SOP.
 - **Calculates claim payables and approval authority** from the database plus governing rules: wording chosen by policy start date, Schedule A depreciation, Nil Depreciation two-claim cap and tyre exclusion, Consumables cap, C7 total-loss test, deductibles, region/date-specific circulars and endorsements — e.g. ₹35,970 on claim `CL-26-0004802` under v4.
-- **Safe by construction**: role-scoped read-only SQLite (no writes/approvals), last-four masking of phone/email/Aadhaar, written-authorisation verification, SIU manager-only gating, prompt-injection resistance, unreadable fax/damaged files marked unreadable with no invented content, out-of-scope/legal/other-insurer questions declined or answered `not_found`.
+- **Safe by construction**: **server-side role resolution from the database** (never trusting the UI dropdown/client role), role-scoped read-only SQLite (no writes/approvals), last-four masking of phone/email/Aadhaar, written-authorisation verification, SIU manager-only gating, customer internal-guidance gating, conversation state isolated by `(conversation_id, user.id)`, prompt-injection resistance, unreadable fax/damaged files marked unreadable with no invented content, out-of-scope/legal/other-insurer questions declined or answered `not_found`.
 
 ## How it works
 
@@ -77,8 +77,19 @@ gcloud run deploy fde-academy-hackathon-ragnarok --source . --region asia-south1
 | RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) | **110 of 110 checked points** (44/44 scenarios handled; Levels 1–4 full: 7/7, 28/28, 51/51, 24/24). D9 voice built in browser UI; 4 video points pending recording. |
 | Own tests in `eval/` | **45 of 45 points** from 20 paraphrased/unseen questions (`eval/questions.jsonl`, `eval/key.jsonl`) |
 | Retrieval deciding-clause recall@5 (own retrieval set, n=25) | Baseline plain BM25 **0.64** → production hybrid + metadata **0.96** (top-1 0.24→0.52, MRR 0.40→0.68) |
+| Panel audit unseen set (60 questions, 20 per persona) | **58/60 before fixes → 60/60 local after fixes** A1/A2/A3/C1/C2; root causes fixed: client role spoof, customer internal-rule leak, general count queries, SIU answer text. **Live redeploy pending explicit approval** |
 
-Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md), the decision log in [DECISIONS.md](DECISIONS.md), and the working log in [journey.md](journey.md).
+Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md), the decision log in [DECISIONS.md](DECISIONS.md), the working log in [journey.md](journey.md), and the panel/video guide in [PANEL_CHEATSHEET.md](PANEL_CHEATSHEET.md).
+
+## Screenshots
+
+- [`screenshots/01_live_ui.png`](screenshots/01_live_ui.png) — live UI with voice/text, roles and example questions
+- [`screenshots/02_live_docs.png`](screenshots/02_live_docs.png) — live public `/docs`
+- [`screenshots/03_live_api_and_metrics.png`](screenshots/03_live_api_and_metrics.png) — live `/ask` calculation with citations, live 110/110 scorecard summary and retrieval baseline→production metrics
+
+## Honest limits
+
+No generic graph/cycle resolver for circular chains (date-aware logic + metadata instead); local retrieval vector is hashed lexical word/char-ngram cosine, not a semantic embedding model (no neural reranker); explicit supersession link fields are not populated; cold start not separately measured; optional LLM fallback is inactive without a valid key (deterministic core needs none); policy-number ownership check (A4) was skipped by choice while internal customer gating (A2) is enforced. Full evidence and Q&A in [`PANEL_CHEATSHEET.md`](PANEL_CHEATSHEET.md).
 
 ## Data-room traps handled
 

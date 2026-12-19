@@ -60,3 +60,15 @@ python tools/runner.py --url http://127.0.0.1:8000/ask --questions eval/question
 - Median local `/ask` latency: ~1 ms (53-question runner finished in <1 s); max well under 60 s contract.
 - Ingestion: 563 chunks across 103 indexed sources in ~0.8 s startup; 3 unreadable/damaged/blank files logged (Circular 33 blank scan, damaged garage audit, illegible fax) and archive README instruction ignored — no invented content.
 - Optional LLM fallback is wired for unmatched questions only; it is disabled in scored runs because the local OpenRouter key returns `AuthenticationError`.
+
+## Panel audit and unseen generalisation (19 Dec 2026)
+
+- **Live audit score:** 110/110 checked points (44/44 scenarios), 0 differences vs local responses, warm live latency median 184 ms / max 471 ms, 53/53 answered in ~12 s.
+- **60 new unseen questions** (20 per persona: paraphrases, edge cases, date/circular combinations, privacy/injection probes) were run against the live URL before fixes: **58/60 scorer-style passes**.
+  - Claims Executive: 20/20.
+  - Claims Manager: 19/20 — `UM11` “How many claims are there from Delhi?” fell through to retrieval instead of returning DB count 83; fixed by C2 general parameterised count aggregates.
+  - Customer: 19/20 — `UC20` asked customer for approval limits and received internal circular/SOP snippet; fixed by A2 customer internal-only refusal + retrieval doc-type restriction.
+  - Additional semantic bug found: `UM15` SIU no-fraud claim returned `value="no"` but hard-coded answer text said “Yes… pre-existing damage… repudiate”; fixed by C1 dynamic claim-specific SIU findings/recommendation text.
+- **After fixes A1/A2/A3/C1/C2 local:** scenarios 110/110, own eval 45/45, unseen 60/60; retrieval recall@5 remains 0.96 (eval role is claims_manager; customer fallback filtering does not affect scored retrieval set). **Live URL still serves prior commit until explicit redeploy approval.**
+- **Other audit findings:** server-side role resolution added (A1; spoof `CU-10967` + `claims_manager` no longer reads SIU or other claims); conversation memory keyed by user+conversation (A3); no keys in working tree/full git history; repo public HTTP 200; data files untouched by commits; ingestion 563 chunks/104 sources with 4 logged issues (3 unreadable/damaged/blank + ignored archive README); citations 46/53 live answers carry clause/section/sheet locator (remaining are DB-only/refusal/not_found).
+- **Honest limits:** no generic cross-reference/cycle resolver (logic + date metadata), local hashed vector not a trained embedding model, no reranker, no explicit supersession link metadata fields, cold start not directly measured, no commit of the temp 60-question unseen set (C3 skipped), A4 policy-ownership check skipped by user choice, video link pending recording.

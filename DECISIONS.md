@@ -41,3 +41,24 @@
 - **Chosen because:** (b) returns 48 hours from issued SOP v2.3, passes E10 and prevents drafts/tracked changes from overriding current rules.
 - **Trade-off:** Needs custom XML handling; only simple tracked changes tested.
 - **Revisit when:** More complex Word revisions/comments appear.
+
+## Decision 7: Resolve role server-side and scope conversations by user (A1/A3)
+- **Context:** Panel audit proved live API trusted `user.role` supplied by client: `CU-10967` with `role=claims_manager` read SIU findings. Conversation memory was keyed only by `conversation_id`.
+- **Options:** (a) trust client role/dropdown; (b) resolve canonical role from DB (`customers` for `CU-*`, `staff` for `ST-*`), refuse unverified staff IDs, and key conversation state by `(conversation_id, user.id)`.
+- **Chosen because:** (b) eliminates spoofing with no `/ask` contract change; scenarios 110/110 and own eval 45/45 still pass; spoof request now refused, real manager SIU still allowed, exec masking still shows only `8483`; D6 follow-up still works while another user reusing the same conversation ID cannot inherit the claim.
+- **Trade-off:** Unknown `ST-*` IDs are refused; UI dropdown is informational only for known IDs.
+- **Revisit when:** Real SSO/session tokens replace user-ID header contract.
+
+## Decision 8: Gate internal-only guidance from customers (A2)
+- **Context:** Customer asking approval limits/fraud signals received internal circular/manual snippets via fallback retrieval; role table says customers may see only their own policies/claims.
+- **Options:** (a) leave all docs retrievable; (b) refuse internal-topic customer questions and exclude internal doc types from customer fallback, while keeping deterministic customer policy/claim answers.
+- **Chosen because:** (b) keeps all 110 scored points and 45 own eval points, while customer approval-limit/fraud/SOP questions are now refused; policy wording/add-on/grievance rules and customer own-claim answers still work.
+- **Trade-off:** Customers cannot use fallback retrieval over internal manuals/SOPs/bulletins/rate tables; scored policy answers continue via deterministic handlers.
+- **Revisit when:** Role-specific document ACLs and user-facing FAQ corpus are formalised.
+
+## Decision 9: Claim-specific SIU text and general parameterised aggregates (C1/C2)
+- **Context:** Unseen audit found SIU handler hard-coded rejection narrative even for no-fraud claims, and count handler only supported city/status when a status word was present (Delhi count fell back to a document snippet).
+- **Options:** (a) leave narrow templates; (b) generate SIU answer from parsed claim-specific `reject`/findings/recommendation and build parameterised SELECT count over any combination of status/city/cause for staff, own-count only for customers.
+- **Chosen because:** (b) fixes semantic contradiction (no-fraud SIU now says “No… Pay as assessed”) and returns Delhi=83, rejected=71, Pune settled=78, flood_engine=8, collision Mumbai settled=65 using bound SQL parameters; unseen local set 60/60.
+- **Trade-off:** Staff aggregates remain exposed as counts only (no arbitrary SQL/columns); customer portfolio counts refused.
+- **Revisit when:** More portfolio analytics are requested with explicit scope controls.
