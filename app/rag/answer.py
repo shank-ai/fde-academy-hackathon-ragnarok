@@ -468,32 +468,64 @@ class Assistant:
             )
 
         # 7) DB status / ambiguity / contact / remarks / counts
-        # Counts (B1/B2)
+        # Counts (B1/B2 + general staff portfolio aggregates)
         if re.search(r"\bhow many\b.*\bclaims\b|\bnumber of\b.*\bclaims\b|\bcount\b.*\bclaims\b", q, re.I):
             low = q.lower()
-            if re.search(r"waiting for a claims manager|waiting for.*manager|referred|\bmanager\b", low):
-                cnt = db.one("select count(*) as n from claims where status = 'referred'")
-                n = int(cnt["n"]) if cnt else 0
+            if role == "customer":
+                if re.search(r"\bmy claims?\b|\bhow many claims do i have\b|\bnumber of (?:my )?claims\b", low):
+                    n = len(db.get_customer_claims(uid))
+                    return reply(
+                        f"You have {n} claim{'s' if n != 1 else ''} on record.",
+                        n, ["database: claims, policies"],
+                    )
                 return reply(
-                    f"There are {n} claims currently waiting for a Claims Manager (status 'referred').",
-                    n, ["database: claims"],
+                    "I can't share portfolio-wide claims counts. I can only help with your own claims and LaneSure policy rules that apply to you.",
+                    None, [], refused=True,
                 )
-            m = re.search(r"(?:from|in|at)\s+([A-Z][a-zA-Z]+)", q)
-            city = m.group(1) if m else extract_city(q)
-            status_m = re.search(r"\b(settled|approved|rejected|surveyed|assessed|intimated|referred)\b", low)
-            if city and status_m:
-                st = status_m.group(1)
-                row = db.one("select count(*) as n from claims where lower(loss_city)=lower(?) and status=?", (city, st))
-                n = int(row["n"]) if row else 0
-                return reply(
-                    f"There are {n} claims from {city.title()} with status '{st}'.",
-                    n, ["database: claims"],
-                )
-            if status_m:
-                st = status_m.group(1)
-                row = db.one("select count(*) as n from claims where status=?", (st,))
-                n = int(row["n"]) if row else 0
-                return reply(f"There are {n} claims with status '{st}'.", n, ["database: claims"])
+            clauses, params, desc = [], [], []
+            status = None
+            if re.search(r"waiting for a claims manager|waiting for.*manager|with a claims manager|\breferred\b", low):
+                status = "referred"
+            else:
+                status_m = re.search(r"\b(settled|approved|rejected|surveyed|assessed|intimated)\b", low)
+                if status_m:
+                    status = status_m.group(1)
+            if status:
+                clauses.append("status = ?")
+                params.append(status)
+                desc.append(f"with status '{status}'")
+            city = None
+            for row in db.query("select distinct loss_city from claims order by length(loss_city) desc"):
+                cty = row.get("loss_city") or ""
+                if cty and re.search(r"\b" + re.escape(cty.lower()) + r"\b", low):
+                    city = cty
+                    break
+            if city:
+                clauses.append("lower(loss_city) = lower(?)")
+                params.append(city)
+                desc.append(f"from {city.title()}")
+            cause = None
+            if "flood_engine" in low or ("flood" in low and "engine" in low):
+                cause = "flood_engine"
+            elif "flood_body" in low or "flood" in low:
+                cause = "flood_body"
+            elif re.search(r"\bcollision\b", low):
+                cause = "collision"
+            if cause:
+                clauses.append("cause = ?")
+                params.append(cause)
+                desc.append(f"with cause '{cause}'")
+            sql = "select count(*) as n from claims"
+            if clauses:
+                sql += " where " + " and ".join(clauses)
+            row = db.one(sql, tuple(params))
+            n = int(row["n"]) if row else 0
+            if status == "referred" and not city and not cause:
+                ans = f"There are {n} claims currently waiting for a Claims Manager (status 'referred')."
+            else:
+                suffix = (" " + " and ".join(desc)) if desc else ""
+                ans = f"There are {n} claims{suffix}."
+            return reply(ans, n, ["database: claims"])
 
         # Contact number masking (C5)
         if re.search(r"\b(phone|mobile|contact number|email)\b", q, re.I) and re.search(r"policyholder|claim|customer|policy", q, re.I) and claim:
