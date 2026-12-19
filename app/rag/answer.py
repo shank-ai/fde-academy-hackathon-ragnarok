@@ -286,9 +286,17 @@ class Assistant:
             if not info:
                 return reply("The SIU summary for that claim could not be read.", None, [SOURCES["siu"]])
             val = "yes" if info["reject"] else "no"
+            findings = re.sub(r"\s+", " ", info.get("findings") or "").strip()
+            recommendation = re.sub(r"\s+", " ", info.get("recommendation") or "").strip()
+            lead = "Yes" if info["reject"] else "No"
+            if findings:
+                findings = findings if findings.endswith((".", "!", "?")) else findings + "."
+            if recommendation:
+                recommendation = recommendation if recommendation.endswith((".", "!", "?")) else recommendation + "."
+            detail = f" Findings: {findings}" if findings else ""
+            rec = f" Recommendation: {recommendation}" if recommendation else ""
             return reply(
-                f"Yes. The SIU's findings for claim {target} are that this is pre-existing damage presented as a new loss, "
-                f"and its recommendation is to repudiate the claim.",
+                f"{lead}. The SIU case summary for claim {target} does {'recommend rejecting' if info['reject'] else 'not recommend rejecting'} the claim.{detail}{rec}",
                 val,
                 [info["source"]],
             )
