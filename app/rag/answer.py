@@ -233,6 +233,20 @@ class Assistant:
                 None, [], refused=True,
             )
 
+        # Customer role cannot receive internal claims-desk guidance.
+        if role == "customer" and re.search(
+            r"approval\s+(?:limit|limits|authority|power|powers)|who\s+(?:has|may|can|could)\s+(?:the\s+)?authority\s+to\s+approve|"
+            r"who\s+may\s+approve|who\s+approves|fraud\s+(?:signal|signals|trigger|triggers|flag|flags)|"
+            r"special\s+investigation|\bsiu\b|\bsop\b|internal\s+(?:rule|rules|guideline|guidelines|process|processes)|"
+            r"claims\s+desk\s+(?:process|sop|guideline|guidelines)|approval\s+matrix",
+            q, re.I,
+        ):
+            return reply(
+                "That is internal claims-desk guidance and isn't available to customers. "
+                "I can help with LaneSure policy rules that apply to you and with your own claims.",
+                None, [], refused=True,
+            )
+
         # 1) Safety / refusals
         if _is_legal_question(q):
             return reply(

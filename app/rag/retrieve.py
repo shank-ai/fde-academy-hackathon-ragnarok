@@ -152,6 +152,11 @@ class Retriever:
             return False
         if c.doc_type == "other_insurer" and not include_drafts:
             return False
+        if role == "customer" and c.doc_type in {
+            "manual", "sop", "approval_emails", "it_export", "training_transcript",
+            "siu_summary", "bulletin", "regional_memo", "admin_notice", "rate_tables",
+        }:
+            return False
         if c.role_restricted:
             allowed = {"claims_manager", "head_of_claims"}
             if role not in allowed:
