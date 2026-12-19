@@ -7,7 +7,7 @@ A grounded claims assistant for LaneSure General Insurance (fictional motor insu
 | | |
 |---|---|
 | Live assistant | https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/ (UI), `/ask` API and `/docs` — [live docs](https://fde-academy-hackathon-ragnarok-963587427713.asia-south1.run.app/docs) |
-| Video walkthrough | [upload 8–10 min recording using [`PANEL_CHEATSHEET.md`](PANEL_CHEATSHEET.md) outline and paste shared link here] |
+| Video walkthrough | [to be recorded before submission — see `hackathon/VIDEO.md`] |
 | Team | Solo builder |
 
 ## What it does
@@ -79,7 +79,7 @@ gcloud run deploy fde-academy-hackathon-ragnarok --source . --region asia-south1
 | Retrieval deciding-clause recall@5 (own retrieval set, n=25) | Baseline plain BM25 **0.64** → production hybrid + metadata **0.96** (top-1 0.24→0.52, MRR 0.40→0.68) |
 | Panel audit unseen set (60 questions, 20 per persona) | **58/60 before fixes → 60/60 local after fixes** A1/A2/A3/C1/C2; root causes fixed: client role spoof, customer internal-rule leak, general count queries, SIU answer text. **Live redeploy pending explicit approval** |
 
-Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md), the decision log in [DECISIONS.md](DECISIONS.md), the working log in [journey.md](journey.md), and the panel/video guide in [PANEL_CHEATSHEET.md](PANEL_CHEATSHEET.md).
+Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md), and the decision log in [DECISIONS.md](DECISIONS.md).
 
 ## Screenshots
 
@@ -89,7 +89,7 @@ Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD
 
 ## Honest limits
 
-No generic graph/cycle resolver for circular chains (date-aware logic + metadata instead); local retrieval vector is hashed lexical word/char-ngram cosine, not a semantic embedding model (no neural reranker); explicit supersession link fields are not populated; cold start not separately measured; optional LLM fallback is inactive without a valid key (deterministic core needs none); policy-number ownership check (A4) was skipped by choice while internal customer gating (A2) is enforced. Full evidence and Q&A in [`PANEL_CHEATSHEET.md`](PANEL_CHEATSHEET.md).
+No generic graph/cycle resolver for circular chains (date-aware logic + metadata instead); local retrieval vector is hashed lexical word/char-ngram cosine, not a semantic embedding model (no neural reranker); explicit supersession link fields are not populated; cold start not separately measured; optional LLM fallback is inactive without a valid key (deterministic core needs none); policy-number ownership check (A4) was skipped by choice while internal customer gating (A2) is enforced.
 
 ## Data-room traps handled
 
