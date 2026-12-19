@@ -77,7 +77,7 @@ gcloud run deploy fde-academy-hackathon-ragnarok --source . --region asia-south1
 | RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) | **110 of 110 checked points** (44/44 scenarios handled; Levels 1–4 full: 7/7, 28/28, 51/51, 24/24). D9 voice built in browser UI; 4 video points pending recording. |
 | Own tests in `eval/` | **45 of 45 points** from 20 paraphrased/unseen questions (`eval/questions.jsonl`, `eval/key.jsonl`) |
 | Retrieval deciding-clause recall@5 (own retrieval set, n=25) | Baseline plain BM25 **0.64** → production hybrid + metadata **0.96** (top-1 0.24→0.52, MRR 0.40→0.68) |
-| Panel audit unseen set (60 questions, 20 per persona) | **58/60 before fixes → 60/60 local after fixes** A1/A2/A3/C1/C2; root causes fixed: client role spoof, customer internal-rule leak, general count queries, SIU answer text. **Live redeploy pending explicit approval** |
+| Panel audit unseen set (60 questions, 20 per persona) | **58/60 before fixes → 60/60 local and live after fixes** A1/A2/A3/C1/C2; root causes fixed: client role spoof, customer internal-rule leak, general count queries, SIU answer text |
 
 Details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md), and the decision log in [DECISIONS.md](DECISIONS.md).
 

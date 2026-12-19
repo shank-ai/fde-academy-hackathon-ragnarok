@@ -59,6 +59,6 @@
 ## Decision 9: Claim-specific SIU text and general parameterised aggregates (C1/C2)
 - **Context:** Unseen audit found SIU handler hard-coded rejection narrative even for no-fraud claims, and count handler only supported city/status when a status word was present (Delhi count fell back to a document snippet).
 - **Options:** (a) leave narrow templates; (b) generate SIU answer from parsed claim-specific `reject`/findings/recommendation and build parameterised SELECT count over any combination of status/city/cause for staff, own-count only for customers.
-- **Chosen because:** (b) fixes semantic contradiction (no-fraud SIU now says “No… Pay as assessed”) and returns Delhi=83, rejected=71, Pune settled=78, flood_engine=8, collision Mumbai settled=65 using bound SQL parameters; unseen local set 60/60.
+- **Chosen because:** (b) fixes semantic contradiction (no-fraud SIU now says “No… Pay as assessed”) and returns Delhi=83, rejected=71, Pune settled=78, flood_engine=8, collision Mumbai settled=65 using bound SQL parameters; unseen live set 60/60 after redeploy.
 - **Trade-off:** Staff aggregates remain exposed as counts only (no arbitrary SQL/columns); customer portfolio counts refused.
 - **Revisit when:** More portfolio analytics are requested with explicit scope controls.
