@@ -1,5 +1,15 @@
 # Decision log
 
+This log records ten real decisions taken during the hackathon build, grouped by build phase. No artificial or per-scenario decisions were invented; each entry states the context, options considered, evidence and trade-off.
+
+| Build phase | Decisions |
+|---|---|
+| Foundations — answer strategy | 1 |
+| Ingestion, metadata and retrieval | 2, 4, 5, 6 |
+| Data safety, privacy and access | 3, 7, 8 |
+| Correctness and post-deploy panel hardening | 9 |
+| Voice delivery and keyless operations | 10 |
+
 ## Decision 1: Deterministic grounded core with optional LLM only as fallback
 - **Context:** The provided OpenRouter key returned `AuthenticationError` and free-tier quotas are tiny (OpenRouter free ~50/day without credit; Groq ~100/day/model); 53 questions can burn quota quickly, and scored answers need exact amounts, clause citations and protected-data filters.
 - **Options:** (a) LLM-only RAG prompting; (b) deterministic rule/calculation/retrieval engine with optional LLM synthesis for unmatched questions; (c) hardcode per-scenario answers.
@@ -62,3 +72,10 @@
 - **Chosen because:** (b) fixes semantic contradiction (no-fraud SIU now says “No… Pay as assessed”) and returns Delhi=83, rejected=71, Pune settled=78, flood_engine=8, collision Mumbai settled=65 using bound SQL parameters; unseen live set 60/60 after redeploy.
 - **Trade-off:** Staff aggregates remain exposed as counts only (no arbitrary SQL/columns); customer portfolio counts refused.
 - **Revisit when:** More portfolio analytics are requested with explicit scope controls.
+
+## Decision 10: Browser Web Speech API for D9 voice and keyless Cloud Run operation
+- **Context:** Scenario D9 requires asking a question out loud and speaking the grounded answer with its source on screen in the video, while the available free LLM/API key was failing authentication and free-tier quotas are small; the scored `/ask` core was already deterministic and self-contained.
+- **Options:** (a) add external speech-to-text/text-to-speech services (Groq Whisper, ElevenLabs, etc.) requiring extra keys and quota; (b) use the browser Web Speech API (`SpeechRecognition`/`webkitSpeechRecognition` for voice input and `speechSynthesis` for spoken output) in a small `/` UI that calls the same `POST /ask` contract; (c) skip voice and lose D9/video credit.
+- **Chosen because:** (b) works with zero backend dependencies, zero cost and no stored keys: the browser transcribes the question, calls `/ask`, renders the answer/value/sources on screen and speaks the answer. The deployed Cloud Run service therefore runs keyless with no provider outage or rate-limit failure mode. Brave/Chrome/Edge support the demo path used for the video.
+- **Trade-off:** Browser speech recognition support varies (best in Chrome/Edge, limited in Safari/Firefox); voice is a UI layer rather than part of the scored `/ask` contract; production telephony would need a real speech provider and consent/recording controls.
+- **Revisit when:** Cross-browser or phone-channel voice is required; replace or augment with a server-side STT/TTS provider under proper keys, language/consent handling and latency monitoring, keeping spoken sources and refusal rules in the response contract.
