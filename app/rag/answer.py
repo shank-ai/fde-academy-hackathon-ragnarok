@@ -199,7 +199,8 @@ class Assistant:
                 role = "customer"
             elif requested_role not in {"customer", "claims_executive", "claims_manager"}:
                 role = "customer"
-        conv = self.conversations.setdefault(conversation_id, {}) if conversation_id else None
+        conv_key = f"{conversation_id}\x1f{uid}" if conversation_id else None
+        conv = self.conversations.setdefault(conv_key, {}) if conv_key else None
 
         claim_no = extract_claim_no(q)
         policy_no = extract_policy_no(q)
