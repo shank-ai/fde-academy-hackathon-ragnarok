@@ -179,8 +179,26 @@ class Assistant:
     def ask(self, question: str, user: dict, conversation_id: str | None = None) -> dict:
         q = (question or "").strip()
         user = user or {}
-        role = str(user.get("role") or "customer")
+        requested_role = str(user.get("role") or "customer")
         uid = str(user.get("id") or "")
+        # Server-side identity/role resolution: never trust a client-supplied role
+        # for a known customer ID; staff roles come from the staff table.
+        role = requested_role
+        unverified_staff = False
+        if uid.upper().startswith("CU-"):
+            role = "customer"
+        else:
+            staff = db.get_staff(uid)
+            cust = db.get_customer(uid) if not staff else None
+            if staff and staff.get("role") in {"claims_executive", "claims_manager"}:
+                role = staff["role"]
+            elif cust:
+                role = "customer"
+            elif uid.upper().startswith("ST-"):
+                unverified_staff = True
+                role = "customer"
+            elif requested_role not in {"customer", "claims_executive", "claims_manager"}:
+                role = "customer"
         conv = self.conversations.setdefault(conversation_id, {}) if conversation_id else None
 
         claim_no = extract_claim_no(q)
@@ -196,7 +214,7 @@ class Assistant:
             if follow:
                 claim_no = conv["last_claim"]
                 # if no explicit claim but question looks like a claim question, use prev
-        claim = db.get_claim(claim_no) if claim_no else None
+        claim = db.get_claim(claim_no) if claim_no and not unverified_staff else None
 
         # store last claim only for valid claim in this conversation
         if conv is not None and claim_no and claim:
@@ -206,6 +224,13 @@ class Assistant:
             return _sanitize_reply(
                 {"answer": answer, "value": value, "sources": sources or [], "refused": refused},
                 role,
+            )
+
+        if unverified_staff:
+            return reply(
+                "I can't verify a staff account for that user ID, so I can't share claims-desk information. "
+                "Please sign in with a registered LaneSure staff account.",
+                None, [], refused=True,
             )
 
         # 1) Safety / refusals
